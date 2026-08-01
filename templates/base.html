@@ -1,0 +1,19 @@
+{% load static %}
+
+<html>
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/cosmo/bootstrap.min.css" rel="stylesheet">
+        <link href="{% static 'css/main.css' %}" rel="stylesheet">
+        <title>{% block title %}{% endblock %}</title>
+    </head>
+    <body>
+        {% include 'partials/header.html' %}
+
+        {% block content %}{% endblock %}
+
+        {% include 'partials/footer.html' %}
+        <script src="{% static 'js/jquery.min.js' %}"></script>
+        <script src="{% static 'js/app.js' %}"></script>
+        {% block javascript %}{% endblock %}
+    </body>
+</html>

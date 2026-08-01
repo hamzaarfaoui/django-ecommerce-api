@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}All books{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>Great books</h1>
+
+    <h1>All</h1>
+    <div>
+        <form id="search-form" method="GET" class="card card-body bg-light mb-4 shadow-sm">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    {{ searchForm.keyword.label_tag }}
+                    {{ searchForm.keyword }}
+                </div>
+                <div class="col-md-3">
+                    {{ searchForm.category.label_tag }}
+                    {{ searchForm.category }}
+                </div>
+                <div class="col-md-2">
+                    {{ searchForm.price_min.label_tag }}
+                    {{ searchForm.price_min }}
+                </div>
+                <div class="col-md-2">
+                    {{ searchForm.price_max.label_tag }}
+                    {{ searchForm.price_max }}
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="reset" id="btn-reset" class="btn btn-outline-secondary w-100">Reset</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- AJOUT DU CONTENEUR CIBLÉ PAR JQUERY -->
+    
+    <div id="books-container">
+        {% include 'books/partials/_book_list.html' %}
+    </div>
+    
+</div>
+{% endblock %}

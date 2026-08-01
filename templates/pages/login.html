@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+
+<div class="container">
+    <h1>Login</h1>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <div>
+        <div>
+            {#<label for="exampleInputEmail1" class="form-label mt-4">Username</label>#}
+            {#<input type="text" name="username" class="form-control" aria-describedby="emailHelp" placeholder="Enter Username">#}
+            {{ lf.username }}
+        </div>
+        <div>
+            {#<label for="exampleInputPassword1" class="form-label mt-4">Password</label>#}
+            {#<input type="password" name="password" class="form-control" id="exampleInputPassword1" placeholder="Password" autocomplete="off">#}
+            {{ lf.password }}
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primary mt-4">Login</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

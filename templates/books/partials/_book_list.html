@@ -1,0 +1,44 @@
+<div class="row">
+    {% for book in books %}
+        <div class="card mb-3 col-md-4">
+            <h3 class="card-header">{{book.title}}</h3>
+            <div class="card-body">
+                <h5 class="card-title">Special title treatment</h5>
+                <h6 class="card-subtitle text-muted">Support card subtitle</h6>
+            </div>
+            <img src="{{ book.image.url }}" alt="{{ book.name }}" />
+            <div class="card-body">
+                <p class="card-text">{{ book.content }}</p>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">{{ book.price }} $</li>
+            </ul>
+            <div class="card-body">
+                <a href="{% url 'book' book.id %}" class="card-link">Details</a>
+                <a href="#" class="card-link">Another link</a>
+            </div>
+            <div class="card-footer text-muted">
+                2 days ago
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <p class="alert alert-warning">Aucun livre ne correspond à votre recherche.</p>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- PAGINATION DÉPLACÉE ICI -->
+{% if page_obj.has_other_pages %}
+<div class="pagination mt-4 d-flex justify-content-center align-items-center gap-2">
+    {% if page_obj.has_previous %}
+        <button type="button" data-page="{{ page_obj.previous_page_number }}" class="page-link page-click">&laquo; Précédent</button>
+    {% endif %}
+
+    <span>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <button type="button" data-page="{{ page_obj.next_page_number }}" class="page-link page-click">Suivant &raquo;</button>
+    {% endif %}
+</div>
+{% endif %}
